@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+tmp/
+.env
+.env.local
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+db.sqlite3
+backend/media/
