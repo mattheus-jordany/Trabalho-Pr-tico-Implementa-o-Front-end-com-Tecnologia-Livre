@@ -60,17 +60,15 @@ Abra `http://127.0.0.1:5173/`. O frontend consulta `http://127.0.0.1:8000/api/` 
 
 Para usar outro endereço, copie `frontend/.env.example` para `frontend/.env`, altere `VITE_API_URL` e reinicie o Vite. A URL deve incluir o protocolo e o caminho `/api/`. Em outra máquina, `127.0.0.1` sempre aponta para a própria máquina.
 
-### Verificar o frontend
+### Gerar o build
 
 Na pasta `frontend`:
 
 ```powershell
-npm test
 npm run build
-npm run format:check
 ```
 
-`npm run format` aplica a formatação. `npm run preview` serve o build compilado para conferência; o backend precisa continuar em execução.
+`npm run preview` serve o build compilado localmente; o backend precisa continuar em execução.
 
 ## Organização
 
@@ -78,26 +76,24 @@ npm run format:check
 backend/                  Backend do professor, com licença original
 docs/
   CONTRATO_API.md         Campos e comportamento verificados na API
-  CONTINUACAO.md          Tarefas deixadas para o outro integrante
-  VALIDACAO.md            Conferências realizadas e roteiro manual
 frontend/
   src/
     api/                  Requisições HTTP e serviços
     components/           Componentes visuais reutilizáveis
     hooks/                Carregamento e cancelamento de consultas
-    lib/                  Opções, validação e transformação de dados
-    pages/                Telas e pontos de continuação
+    lib/                  Opções e transformação de dados
+    pages/                Telas da aplicação
     App.jsx               Rotas
     styles.css            Estilos compartilhados e responsividade
-  tests/                  Testes de contrato HTTP e validação
+  tests/                  Testes automatizados
 ```
 
-A interface usa Preact diretamente, sem dependência de React, biblioteca de componentes, estado global ou biblioteca de gráficos. A busca é local sobre as listas retornadas pelo backend atual, que não possui paginação. Essa escolha simplifica as telas restantes; uma API paginada exigiria adaptar as consultas.
+A interface usa Preact diretamente, sem dependência de React, biblioteca de componentes, estado global ou biblioteca de gráficos. A busca é local sobre as listas retornadas pelo backend atual, que não possui paginação. Uma API paginada exigiria adaptar as consultas.
 
 ## Limites conhecidos
 
 - O backend aceita apenas os semestres declarados no modelo, até `2026/1`.
-- O upload de PDF é opcional no modelo e na interface. A validação do frontend é uma verificação inicial de uso, não uma validação completa do conteúdo no servidor.
+- O upload de PDF é opcional no modelo e na interface. A interface verifica a extensão, o tipo e a assinatura inicial do arquivo; o servidor não verifica o conteúdo completo.
 - Não foram criadas regras adicionais para a composição da banca ou para transições de status.
 
 ## Origem e entrega

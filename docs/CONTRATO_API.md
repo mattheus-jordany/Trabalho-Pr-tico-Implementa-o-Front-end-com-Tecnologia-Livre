@@ -2,7 +2,7 @@
 
 Verificado no código do [backend fornecido](https://github.com/ufla-prog-web/projeto-gestao-tccs), em `core/models.py`, `core/serializers.py`, `core/views.py` e `core/urls.py`.
 
-Este documento registra o comportamento existente. O frontend usa Preact, conforme a escolha informada pelo grupo. A divisão está em `CONTINUACAO.md`.
+Este documento registra o contrato entre o frontend em Preact e a API.
 
 ## Execução e conexão
 
@@ -10,7 +10,6 @@ Este documento registra o comportamento existente. O frontend usa Preact, confor
 - O backend usa Django 6.0.3, Django REST Framework e SQLite.
 - O projeto fornecido já permite CORS e serve `/media/` no ambiente de desenvolvimento.
 - O README dispensa login e controle de permissões.
-- O contrato foi conferido no código e os fluxos principais foram exercitados com o Django real em desenvolvimento.
 
 ## Listagens
 
@@ -54,7 +53,7 @@ Tipos aceitos: `MONOGRAFIA`, `RELATORIO_ESTAGIO`, `RELATORIO_TECNICO` e `ARTIGO`
 
 Semestres aceitos: primeiro e segundo semestres de 2020 a 2025 e apenas `2026/1`. O backend atual não aceita `2026/2`, embora seja uma data plausível. Não gerar opções além das declaradas no modelo sem alterar o contrato.
 
-O modelo não exige membros distintos na banca nem estabelece transições de status. Essas regras não devem ser inventadas pelo frontend. A validação de PDF no frontend melhora o uso, mas o backend fornecido não valida extensão ou conteúdo do arquivo.
+O modelo não exige membros distintos na banca nem estabelece transições de status. O frontend segue essas regras. A interface verifica o PDF selecionado, mas o backend fornecido não verifica a extensão ou o conteúdo do arquivo.
 
 ## Status e arquivos
 
@@ -82,6 +81,6 @@ Cada objeto associa rótulos a números. O frontend deve tratar objetos vazios. 
 ## Cuidados de desenvolvimento
 
 - `load.py` apaga os registros das entidades antes de inserir os dados de exemplo. Executá-lo apenas em um banco de desenvolvimento que possa ser reinicializado.
-- Erros HTTP 400 devem ser mostrados junto aos campos correspondentes sempre que a API retornar erros de validação.
+- Erros HTTP 400 devem ser mostrados junto aos campos correspondentes sempre que a API informar dados inválidos.
 - Falhas de conexão precisam ser diferenciadas de listagens vazias.
 - Não substituir falhas da API por dados fictícios apresentados como reais.
