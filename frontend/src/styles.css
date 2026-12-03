@@ -941,6 +941,7 @@ input::file-selector-button {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
+  align-items: start;
 }
 
 @media (min-width: 1700px) {
@@ -1126,5 +1127,33 @@ input::file-selector-button {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.stat-total {
+  margin: 12px 0 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #508264;
+}
+.chart-panel + .stats-grid,
+.panel + .stats-grid {
+  margin-top: 24px;
+}
+.notice.success {
+  border-color: #b9d4c2;
+  background: #eef7f1;
+  color: #2b6f50;
+}
+.entity-form {
+  margin-bottom: 24px;
+}
+.entity-form .form-actions {
+  margin-top: 24px;
+}
+@media (max-width: 700px) {
+  .entity-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

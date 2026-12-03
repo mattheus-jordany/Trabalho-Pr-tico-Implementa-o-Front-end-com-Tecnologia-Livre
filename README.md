@@ -2,7 +2,7 @@
 
 Frontend acadêmico em **Preact 11 + Vite + JavaScript**, integrado ao backend Django REST Framework fornecido pelo professor.
 
-Esta é uma entrega parcial deliberada: o fluxo principal está implementado e as telas mais simples ficaram para o outro integrante. A divisão é uma estimativa próxima de dois terços do esforço de desenvolvimento, não uma medição de nota ou quantidade de telas.
+Todas as telas estão implementadas: o fluxo principal (TCCs) e as demais entidades, além do dashboard.
 
 ## O que funciona
 
@@ -13,14 +13,10 @@ Esta é uma entrega parcial deliberada: o fluxo principal está implementado e a
 - Upload opcional de PDF com verificação de extensão, tipo e assinatura inicial.
 - Acesso ao documento enviado pela URL retornada pela API.
 - Alteração de status por `PATCH`, com confirmação ou erro na tela.
-- Listagem e busca de alunos, pronta como exemplo para o restante do grupo.
+- Listagem e busca de alunos, professores, cursos, departamentos e unidades acadêmicas, com relacionamentos exibidos por nome.
+- Cadastro e edição de alunos, professores, cursos, departamentos e unidades acadêmicas, com seleção dos relacionamentos por nome e exibição dos erros da API junto aos campos (por exemplo, sigla repetida).
+- Dashboard com o total de trabalhos e gráficos de barras por status, tipo, idioma, semestre, curso, departamento, unidade, orientador e coorientador, consultados da API a cada visita.
 - Layout responsivo, navegação, estados de carregamento, listas vazias, falhas e registros inexistentes.
-
-## O que falta
-
-Professores, cursos, departamentos, unidades acadêmicas e dashboard têm rotas e telas provisórias. Os dados dessas telas ainda não são exibidos. O componente de gráfico e o método de consulta às estatísticas já estão disponíveis.
-
-**Para continuar, leia [docs/CONTINUACAO.md](docs/CONTINUACAO.md).** O roteiro indica os arquivos exatos, exemplos reutilizáveis e critérios para finalizar cada tarefa.
 
 ## Executar
 
@@ -103,7 +99,6 @@ A interface usa Preact diretamente, sem dependência de React, biblioteca de com
 - O backend aceita apenas os semestres declarados no modelo, até `2026/1`.
 - O upload de PDF é opcional no modelo e na interface. A validação do frontend é uma verificação inicial de uso, não uma validação completa do conteúdo no servidor.
 - Não foram criadas regras adicionais para a composição da banca ou para transições de status.
-- As cinco telas pendentes precisam ser concluídas antes da entrega final do trabalho.
 
 ## Origem e entrega
 
