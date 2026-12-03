@@ -71,6 +71,9 @@ export function createApiClient(baseUrl, fetcher = globalThis.fetch) {
       if (!Array.isArray(data)) throw new ApiError('O formato da listagem recebida não é válido.');
       return data;
     },
+    create: (resource, body) => request(`${resource}/`, { method: 'POST', body }),
+    update: (resource, id, body) =>
+      request(`${resource}/${encodeURIComponent(id)}/`, { method: 'PATCH', body }),
     getTcc: (id, options) => request(`tccs/${encodeURIComponent(id)}/`, options),
     createTcc: (body) => request('tccs/', { method: 'POST', body }),
     updateStatus: (id, status) =>

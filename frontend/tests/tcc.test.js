@@ -49,3 +49,17 @@ test('busca trata acentos e diferenças entre maiúsculas e minúsculas', () => 
   assert.equal(normalizeText('  ELABORAÇÃO '), 'elaboracao');
   assert.ok(normalizeText('Ciência da Computação').includes(normalizeText('ciencia')));
 });
+
+test('selectOptions ordena por nome e converte o id em texto', async () => {
+  const { selectOptions } = await import('../src/lib/tcc.js');
+  assert.deepEqual(
+    selectOptions([
+      { id: 2, nome: 'Zoologia' },
+      { id: 1, nome: 'Álgebra' },
+    ]),
+    [
+      { value: '1', label: 'Álgebra' },
+      { value: '2', label: 'Zoologia' },
+    ],
+  );
+});

@@ -76,6 +76,12 @@ export function nameById(items, id) {
   return items.get(String(id))?.nome || 'Registro indisponível';
 }
 
+export function selectOptions(items) {
+  return [...items]
+    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
+    .map((item) => ({ value: String(item.id), label: item.nome }));
+}
+
 export function optionLabel(options, value) {
   return options.find((option) => option.value === value)?.label || 'Não informado';
 }

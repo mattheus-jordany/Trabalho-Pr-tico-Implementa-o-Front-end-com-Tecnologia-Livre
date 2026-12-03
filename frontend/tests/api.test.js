@@ -78,3 +78,19 @@ test('links de arquivos resolvem caminhos da API e rejeitam protocolos executáv
   assert.equal(api.fileUrl('javascript:alert(1)'), null);
   assert.equal(api.fileUrl(null), null);
 });
+
+test('cadastro e edição de entidades usam JSON em POST e PATCH', async () => {
+  const calls = [];
+  const api = createApiClient('http://localhost:8000/api/', async (url, options) => {
+    calls.push({ url: String(url), ...options });
+    return Response.json({ id: 3 }, { status: 201 });
+  });
+  await api.create('professores', { nome: 'Ana', departamento: '2' });
+  await api.update('professores', 3, { nome: 'Ana Maria' });
+  assert.equal(calls[0].url, 'http://localhost:8000/api/professores/');
+  assert.equal(calls[0].method, 'POST');
+  assert.deepEqual(JSON.parse(calls[0].body), { nome: 'Ana', departamento: '2' });
+  assert.equal(calls[1].url, 'http://localhost:8000/api/professores/3/');
+  assert.equal(calls[1].method, 'PATCH');
+  assert.equal(calls[1].headers['Content-Type'], 'application/json');
+});
